@@ -1,0 +1,80 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AppPeliculas.MainPage"
+             x:Name="Pagina">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <Label 
+                Text="Películas"
+                FontSize="24"
+                HorizontalOptions="Center"/>
+
+            <Button
+                Text="Cargar Películas"
+                Command="{Binding CargarCommand}" />
+
+            <Button
+                Text="Añadir Película"
+                Command="{Binding CrearCommand}" />
+
+            <HorizontalStackLayout>
+                <Label Text="Estilo A"/>
+                <Switch IsToggled="{Binding EstiloA}"/>
+            </HorizontalStackLayout>
+
+            <ActivityIndicator
+                IsRunning="{Binding EstaOcupado}"
+                IsVisible="{Binding EstaOcupado}"/>
+
+            <CollectionView ItemsSource="{Binding Peliculas}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+
+                        <Border Padding="10" Margin="5"
+                            BackgroundColor="{Binding BindingContext.EstiloA,
+                            Source={x:Reference Pagina},
+                            Converter={StaticResource BoolToColorConverter}}">
+
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="10"/>
+                            </Border.StrokeShape>
+
+                            <VerticalStackLayout>
+
+                                <Label
+                                    Text="{Binding Titulo}"
+                                    FontAttributes="Bold"/>
+
+                                <Label
+                                    Text="{Binding Genero.Nombre}" />
+
+                                <Label
+                                    Text="{Binding Rating}" />
+
+                                <CollectionView ItemsSource="{Binding Actores}" HeightRequest="60">
+                                    <CollectionView.ItemTemplate>
+                                        <DataTemplate>
+                                            <Label Text="{Binding .}" FontSize="12"/>
+                                        </DataTemplate>
+                                    </CollectionView.ItemTemplate>
+                                </CollectionView>
+
+                                <Button
+                                    Text="Borrar"
+                                    Command="{Binding Source={x:Reference Pagina}, Path=BindingContext.BorrarCommand}"
+                                    CommandParameter="{Binding Id}" />
+
+                            </VerticalStackLayout>
+
+                        </Border>
+
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

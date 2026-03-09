@@ -1,0 +1,28 @@
+﻿[
+  {
+    "Id": 1,
+    "Titulo": "Fast & Furious",
+    "Genero": {
+      "Nombre": "Acción",
+      "Categoria": "Acción, aventura"
+    },
+    "Actores": [
+      "Vin Diesel",
+      "Paul Walker"
+    ],
+    "Rating": 9.0
+  },
+  {
+    "Id": 2,
+    "Titulo": "Spider-Man",
+    "Genero": {
+      "Nombre": "Acción",
+      "Categoria": "Thriller"
+    },
+    "Actores": [
+      "Tom Holland",
+      "Zendaya"
+    ],
+    "Rating": 8.8
+  }
+]
